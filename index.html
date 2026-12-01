@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TalentOS 2035 — Processo Seletivo do Futuro</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-light: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-dark: #0284c7;
+      --accent: #34d399;
+      --danger: #f87171;
+      --warning: #fbbf24;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top right, #172554 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+      padding: 24px 16px 64px;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 32px;
+      padding: 32px 24px;
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--primary);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    header h1 {
+      font-size: clamp(1.7rem, 4vw, 2.4rem);
+      font-weight: 800;
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      color: var(--text-muted);
+      max-width: 640px;
+      margin: 0 auto;
+      font-size: 0.98rem;
+    }
+
+    /* Stepper */
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .step-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 10px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+    }
+
+    .step-item strong {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 2px;
+    }
+
+    .step-item.active {
+      border-color: var(--primary);
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--text);
+    }
+
+    .step-item.done {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 20px;
+    }
+
+    .step-panel {
+      display: none;
+    }
+
+    .step-panel.active {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+      margin-bottom: 22px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-grid .form-group {
+      margin-bottom: 0;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 7px;
+      color: #e2e8f0;
+    }
+
+    label .req {
+      color: var(--primary);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="url"],
+    select,
+    textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 14px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: border-color 0.2s;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    /* Area selection grid */
+    .area-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .area-card {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .area-card:hover {
+      border-color: #64748b;
+    }
+
+    .area-card.selected {
+      border-color: var(--primary);
+      background: rgba(56, 189, 248, 0.1);
+    }
+
+    .area-card h3 {
+      font-size: 1rem;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .area-card p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .area-brief {
+      background: rgba(56, 189, 248, 0.08);
+      border-left: 4px solid var(--primary);
+      padding: 14px 16px;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 22px;
+      font-size: 0.9rem;
+    }
+
+    .area-brief strong {
+      color: var(--primary);
+    }
+
+    /* File Upload */
+    .upload-box {
+      border: 2px dashed var(--border);
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+      transition: border-color 0.2s;
+    }
+
+    .upload-box:hover {
+      border-color: var(--primary);
+    }
+
+    .upload-box input[type="file"] {
+      margin-top: 10px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      max-width: 100%;
+    }
+
+    .file-info {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .hint {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .checklist {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-top: 18px;
+    }
+
+    .checklist h3 {
+      font-size: 0.95rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .checklist ul {
+      padding-left: 18px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .checklist li + li {
+      margin-top: 5px;
+    }
+
+    /* Video mode toggle */
+    .toggle-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .toggle-btn {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .toggle-btn.active {
+      background: rgba(56, 189, 248, 0.15);
+      border-color: var(--primary);
+      color: var(--text);
+    }
+
+    /* Buttons */
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 26px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn {
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+    }
+
+    .btn-secondary {
+      background: var(--surface-light);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #334155;
+    }
+
+    .btn-primary {
+      background: var(--primary-dark);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary);
+      color: #0b1120;
+    }
+
+    .btn-success {
+      background: #059669;
+      color: #ffffff;
+    }
+
+    .btn-success:hover {
+      background: var(--accent);
+      color: #0b1120;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .alert {
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+      display: none;
+    }
+
+    .alert.error {
+      display: block;
+      background: rgba(248, 113, 113, 0.12);
+      border: 1px solid rgba(248, 113, 113, 0.4);
+      color: #fecaca;
+    }
+
+    .alert.warning {
+      display: block;
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      color: #fde68a;
+    }
+
+    .success-box {
+      text-align: center;
+      padding: 20px 10px;
+    }
+
+    .success-box h2 {
+      color: var(--accent);
+      font-size: 1.6rem;
+      margin-bottom: 10px;
+    }
+
+    .protocol {
+      display: inline-block;
+      margin: 14px 0;
+      padding: 10px 20px;
+      background: var(--bg);
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 1.15rem;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+    }
+
+    @media (max-width: 640px) {
+      .stepper {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .card {
+        padding: 20px 16px;
+      }
+      .actions {
+        flex-direction: column-reverse;
+      }
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">Simulação Profissional • 9º Ano</span>
+      <h1>TalentOS 2035 — Processo Seletivo</h1>
+      <p>Bem-vindo ao recrutamento do futuro. Escolha sua área de atuação, demonstre suas competências técnicas e de Inteligência Artificial e envie seu currículo e entrevista em vídeo para a avaliação da nossa IA recrutadora.</p>
+    </header>
+
+    <div id="demoBanner" class="alert warning" style="display:none;">
+      <strong>Modo de Teste Ativo:</strong> A URL da Planilha Google ainda não foi configurada no código. Os envios serão simulados localmente até que o professor insira o link do Google Apps Script.
+    </div>
+
+    <div class="stepper" id="stepper">
+      <div class="step-item active" data-step="0"><strong>Etapa 1</strong>Identificação</div>
+      <div class="step-item" data-step="1"><strong>Fase 1</strong>Questionário</div>
+      <div class="step-item" data-step="2"><strong>Fase 2</strong>Currículo</div>
+      <div class="step-item" data-step="3"><strong>Fase 3</strong>Entrevista</div>
+    </div>
+
+    <div class="card">
+      <div id="errorBox" class="alert"></div>
+
+      <form id="applicationForm" novalidate>
+        <!-- ETAPA 0: IDENTIFICAÇÃO E ÁREA -->
+        <section class="step-panel active" data-panel="0">
+          <h2>Identificação e Escolha de Área</h2>
+          <p class="subtitle">Preencha seus dados de candidato e selecione a área profissional em que deseja concorrer no mercado de 2035.</p>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="nome">Nome Completo <span class="req">*</span></label>
+              <input type="text" id="nome" name="nome" placeholder="Ex: Maria Clara Oliveira" required />
+            </div>
+            <div class="form-group">
+              <label for="turma">Turma / Série <span class="req">*</span></label>
+              <input type="text" id="turma" name="turma" placeholder="Ex: 9º Ano A" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">E-mail Escolar ou Pessoal <span class="req">*</span></label>
+            <input type="email" id="email" name="email" placeholder="seu.nome@escola.com" required />
+          </div>
+
+          <div class="form-group">
+            <label>Selecione sua Área de Atuação em 2035 <span class="req">*</span></label>
+            <input type="hidden" id="area" name="area" required />
+            <div class="area-grid" id="areaGrid"></div>
+          </div>
+
+          <div class="actions">
+            <span></span>
+            <button type="button" class="btn btn-primary" onclick="nextStep()">Avançar para Fase 1 →</button>
+          </div>
+        </section>
+
+        <!-- ETAPA 1: FASE 1 - QUESTIONÁRIO -->
+        <section class="step-panel" data-panel="1">
+          <h2>Fase 1 — Questionário de Competências (2035)</h2>
+          <p class="subtitle">Responda com suas próprias palavras. A IA avaliadora valoriza raciocínio próprio, clareza e visão crítica sobre tecnologia.</p>
+
+          <div class="area-brief" id="areaBrief"></div>
+
+          <div class="form-group">
+            <label for="q_area_1" id="label_q_area_1"></label>
+            <textarea id="q_area_1" name="q_area_1" placeholder="Escreva sua resposta detalhada..." required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="q_area_2" id="label_q_area_2"></label>
+            <textarea id="q_area_2" name="q_area_2" placeholder="Escreva sua resposta detalhada..." required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="q_ia_1">3. [Competência de IA] Em 2035, ferramentas de Inteligência Artificial executam tarefas em segundos. Como você garantiria que a IA seja uma aliada no seu trabalho sem perder seu pensamento crítico e sua autoria? <span class="req">*</span></label>
+            <textarea id="q_ia_1" name="q_ia_1" placeholder="Explique sua estratégia prática no dia a dia..." required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="q_ia_2">4. [Ética & Tecnologia] Imagine que o sistema de IA da empresa sugeriu uma decisão rápida que traz lucro, mas prejudica pessoas ou viola a privacidade de dados. O que você faria e como justificaria sua posição? <span class="req">*</span></label>
+            <textarea id="q_ia_2" name="q_ia_2" placeholder="Descreva sua postura ética..." required></textarea>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn btn-secondary" onclick="prevStep()">← Voltar</button>
+            <button type="button" class="btn btn-primary" onclick="nextStep()">Avançar para Fase 2 →</button>
+          </div>
+        </section>
+
+        <!-- ETAPA 2: FASE 2 - CURRÍCULO -->
+        <section class="step-panel" data-panel="2">
+          <h2>Fase 2 — Envio do Currículo (2035)</h2>
+          <p class="subtitle">Anexe o currículo que você criou projetando sua formação, projetos e habilidades para o ano de 2035.</p>
+
+          <div class="upload-box">
+            <p><strong>Selecione seu arquivo de currículo</strong></p>
+            <p class="hint">Formatos aceitos: PDF, DOC, DOCX, PNG ou JPG (máximo 10 MB)</p>
+            <input type="file" id="curriculoFile" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg" />
+            <div class="file-info" id="curriculoInfo"></div>
+          </div>
+
+          <div class="checklist">
+            <h3>O que a IA recrutadora procura no seu Currículo 2035?</h3>
+            <ul>
+              <li><strong>Objetivo claro</strong> alinhado à área profissional escolhida.</li>
+              <li><strong>Formação e aprendizados contínuos</strong> (cursos, projetos práticos, idiomas).</li>
+              <li><strong>Competências de IA e Tecnologia</strong> aplicadas à sua profissão (não apenas "sei usar computador").</li>
+              <li><strong>Habilidades humanas (Soft Skills)</strong>: empatia, liderança, criatividade e trabalho em equipe.</li>
+            </ul>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn btn-secondary" onclick="prevStep()">← Voltar</button>
+            <button type="button" class="btn btn-primary" onclick="nextStep()">Avançar para Fase 3 →</button>
+          </div>
+        </section>
+
+        <!-- ETAPA 3: FASE 3 - ENTREVISTA EM VÍDEO -->
+        <section class="step-panel" data-panel="3">
+          <h2>Fase 3 — Entrevista em Vídeo</h2>
+          <p class="subtitle">Chegou a hora de mostrar sua personalidade e criatividade! Envie seu vídeo (1m30s a 3min) diretamente ou cole o link do Google Drive / YouTube (Não Listado).</p>
+
+          <div class="toggle-tabs">
+            <button type="button" class="toggle-btn active" id="btnModeFile" onclick="setVideoMode('file')">Enviar Arquivo de Vídeo</button>
+            <button type="button" class="toggle-btn" id="btnModeLink" onclick="setVideoMode('link')">Enviar Link do Vídeo</button>
+          </div>
+
+          <div id="videoFileSection">
+            <div class="upload-box">
+              <p><strong>Selecione o vídeo da sua entrevista</strong></p>
+              <p class="hint">Formatos aceitos: MP4, MOV ou WEBM (máximo 15 MB). Se o arquivo for maior, use a aba "Enviar Link do Vídeo".</p>
+              <input type="file" id="videoFile" accept="video/mp4,video/quicktime,video/webm" />
+              <div class="file-info" id="videoInfo"></div>
+            </div>
+          </div>
+
+          <div id="videoLinkSection" style="display:none;">
+            <div class="form-group">
+              <label for="videoLink">Link do Vídeo (Google Drive com acesso liberado ou YouTube Não Listado) <span class="req">*</span></label>
+              <input type="url" id="videoLink" name="videoLink" placeholder="https://drive.google.com/file/d/..." />
+              <p class="hint">Importante: se usar o Google Drive, marque a opção "Qualquer pessoa com o link pode ver".</p>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-top:18px;">
+            <label for="observacoes">Recado final para a banca avaliadora (opcional)</label>
+            <textarea id="observacoes" name="observacoes" style="min-height:75px;" placeholder="Se quiser destacar algum detalhe criativo do seu vídeo ou currículo, escreva aqui..."></textarea>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn btn-secondary" onclick="prevStep()">← Voltar</button>
+            <button type="submit" class="btn btn-success" id="submitBtn">Finalizar e Enviar Candidatura</button>
+          </div>
+        </section>
+
+        <!-- TELA DE SUCESSO -->
+        <section class="step-panel" data-panel="4">
+          <div class="success-box">
+            <h2>Candidatura Recebida com Sucesso!</h2>
+            <p class="subtitle">Seus dados, respostas, currículo e vídeo foram registrados no sistema TalentOS 2035 e estão prontos para a análise da IA recrutadora.</p>
+            <div class="protocol" id="protocolCode">2035-XXXX</div>
+            <p class="hint" id="successDetails"></p>
+            <div style="margin-top:24px;">
+              <button type="button" class="btn btn-secondary" onclick="location.reload()">Enviar Nova Candidatura</button>
+            </div>
+          </div>
+        </section>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURAÇÃO DO PROFESSOR:
+    // Cole abaixo a URL do Aplicativo da Web gerada no Google Apps Script.
+    // Enquanto estiver vazia ou com o texto padrão, o site funciona em Modo Teste.
+    // =========================================================================
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyephRolW4HJZ_iO8JXh-gvNP_HAvJnEl6Rh4wrwHtmUDImXnmj_qcnZ9g63Y7kFR_q/exec";
+
+    const AREAS = [
+      {
+        id: "Saúde",
+        desc: "Telemedicina, diagnóstico assistido por IA, biotecnologia e cuidado humanizado.",
+        brief: "<strong>Área de Saúde (2035):</strong> Profissionais que unem conhecimento clínico, análise de dados biométricos e empatia insubstituível no atendimento ao paciente.",
+        q1: "1. [Desafio da Área] Um sistema de IA analisou os exames de um paciente e indicou um tratamento, mas o paciente está com medo e confuso. Como você combinaria a precisão da tecnologia com o atendimento humano nessa situação?",
+        q2: "2. [Inovação em 2035] Que tipo de tecnologia ou ferramenta de IA você gostaria de dominar na área da saúde em 2035 para melhorar a vida das pessoas?"
+      },
+      {
+        id: "Tecnologia",
+        desc: "Engenharia de IA, cibersegurança, desenvolvimento de sistemas e automação.",
+        brief: "<strong>Área de Tecnologia (2035):</strong> Criadores e guardiões de sistemas inteligentes, focados em resolver problemas reais com código, segurança e acessibilidade.",
+        q1: "1. [Desafio da Área] Uma empresa quer lançar um aplicativo com IA muito rápido, mas você percebeu falhas de segurança que podem vazar dados dos usuários. Como você resolveria esse impasse com a equipe?",
+        q2: "2. [Inovação em 2035] Se você pudesse projetar uma solução tecnológica em 2035 para ajudar sua escola ou cidade, qual problema ela resolveria e como funcionaria?"
+      },
+      {
+        id: "Direito",
+        desc: "Direito digital, regulação de IA, proteção de dados e resolução de conflitos.",
+        brief: "<strong>Área de Direito (2035):</strong> Especialistas em justiça, legislação digital e direitos humanos em um mundo mediado por algoritmos.",
+        q1: "1. [Desafio da Área] Uma obra criada com ajuda de IA gerou uma disputa judicial sobre quem é o verdadeiro autor. Quais critérios você usaria para defender uma decisão justa?",
+        q2: "2. [Inovação em 2035] Como um profissional do Direito pode usar ferramentas de IA para pesquisar leis e processos com mais agilidade sem cometer erros graves?"
+      },
+      {
+        id: "Engenharia & Sustentabilidade",
+        desc: "Cidades inteligentes, energias limpas, robótica e impacto ambiental.",
+        brief: "<strong>Área de Engenharia & Sustentabilidade (2035):</strong> Profissionais que projetam infraestrutura inteligente, otimizam recursos naturais e lideram a transição ecológica.",
+        q1: "1. [Desafio da Área] Você foi convidado para modernizar um bairro usando sensores inteligentes e energia limpa, mas o orçamento é limitado. Por onde você começaria e por quê?",
+        q2: "2. [Inovação em 2035] Como a Inteligência Artificial pode ajudar engenheiros a prever problemas ambientais ou reduzir o desperdício de água e energia?"
+      },
+      {
+        id: "Comunicação & Criatividade",
+        desc: "Direção criativa com IA, design de experiências, jornalismo e produção digital.",
+        brief: "<strong>Área de Comunicação & Criatividade (2035):</strong> Contadores de histórias, designers e comunicadores que usam IA como pincel, mantendo originalidade e verdade.",
+        q1: "1. [Desafio da Área] Em 2035, notícias falsas geradas por IA (deepfakes) são muito convincentes. Que cuidados você teria como comunicador para garantir credibilidade ao seu público?",
+        q2: "2. [Inovação em 2035] Como você usaria ferramentas de IA generativa (texto, imagem, vídeo) em uma campanha criativa sem que o resultado pareça genérico ou copiado?"
+      },
+      {
+        id: "Negócios & Finanças",
+        desc: "Gestão estratégica, análise de dados, marketing inteligente e empreendedorismo.",
+        brief: "<strong>Área de Negócios & Finanças (2035):</strong> Líderes capazes de interpretar dados gerados por IA, tomar decisões estratégicas e criar negócios sustentáveis.",
+        q1: "1. [Desafio da Área] Um algoritmo de vendas previu que um produto vai fracassar, mas sua equipe acredita muito na ideia após conversar com clientes reais. Como você conduziria essa decisão?",
+        q2: "2. [Inovação em 2035] Que tipo de negócio inovador você imagina liderando em 2035 e qual papel a tecnologia teria para atender melhor os clientes?"
+      }
+    ];
+
+    let currentStep = 0;
+    let selectedArea = null;
+    let videoMode = "file";
+
+    // Verifica modo de teste
+    const isDemoMode = !GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes("COLE_AQUI");
+    if (isDemoMode) {
+      document.getElementById("demoBanner").style.display = "block";
+    }
+
+    // Renderiza cards de áreas
+    const areaGrid = document.getElementById("areaGrid");
+    AREAS.forEach(item => {
+      const div = document.createElement("div");
+      div.className = "area-card";
+      div.innerHTML = `<h3>${item.id}</h3><p>${item.desc}</p>`;
+      div.addEventListener("click", () => selectArea(item, div));
+      areaGrid.appendChild(div);
+    });
+
+    function selectArea(areaObj, cardEl) {
+      selectedArea = areaObj;
+      document.getElementById("area").value = areaObj.id;
+      document.querySelectorAll(".area-card").forEach(c => c.classList.remove("selected"));
+      cardEl.classList.add("selected");
+
+      // Atualiza perguntas da Fase 1
+      document.getElementById("areaBrief").innerHTML = areaObj.brief;
+      document.getElementById("label_q_area_1").innerHTML = `${areaObj.q1} <span class="req">*</span>`;
+      document.getElementById("label_q_area_2").innerHTML = `${areaObj.q2} <span class="req">*</span>`;
+    }
+
+    // Feedback de arquivos selecionados
+    document.getElementById("curriculoFile").addEventListener("change", function () {
+      const info = document.getElementById("curriculoInfo");
+      if (this.files[0]) {
+        const sizeMB = (this.files[0].size / (1024 * 1024)).toFixed(2);
+        info.textContent = `Arquivo selecionado: ${this.files[0].name} (${sizeMB} MB)`;
+      } else {
+        info.textContent = "";
+      }
+    });
+
+    document.getElementById("videoFile").addEventListener("change", function () {
+      const info = document.getElementById("videoInfo");
+      if (this.files[0]) {
+        const sizeMB = (this.files[0].size / (1024 * 1024)).toFixed(2);
+        info.textContent = `Vídeo selecionado: ${this.files[0].name} (${sizeMB} MB)`;
+      } else {
+        info.textContent = "";
+      }
+    });
+
+    function setVideoMode(mode) {
+      videoMode = mode;
+      document.getElementById("btnModeFile").classList.toggle("active", mode === "file");
+      document.getElementById("btnModeLink").classList.toggle("active", mode === "link");
+      document.getElementById("videoFileSection").style.display = mode === "file" ? "block" : "none";
+      document.getElementById("videoLinkSection").style.display = mode === "link" ? "block" : "none";
+      hideError();
+    }
+
+    function showError(msg) {
+      const box = document.getElementById("errorBox");
+      box.textContent = msg;
+      box.className = "alert error";
+      box.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function hideError() {
+      const box = document.getElementById("errorBox");
+      box.className = "alert";
+      box.textContent = "";
+    }
+
+    function updateUI() {
+      document.querySelectorAll(".step-panel").forEach(p => {
+        p.classList.toggle("active", Number(p.dataset.panel) === currentStep);
+      });
+      document.querySelectorAll(".step-item").forEach(s => {
+        const stepIdx = Number(s.dataset.step);
+        s.classList.toggle("active", stepIdx === currentStep);
+        s.classList.toggle("done", stepIdx < currentStep);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function validateCurrentStep() {
+      hideError();
+      if (currentStep === 0) {
+        const nome = document.getElementById("nome").value.trim();
+        const turma = document.getElementById("turma").value.trim();
+        const email = document.getElementById("email").value.trim();
+        if (!nome || !turma || !email) {
+          showError("Por favor, preencha seu nome completo, turma e e-mail.");
+          return false;
+        }
+        if (!selectedArea) {
+          showError("Selecione uma das 6 áreas de atuação para continuar.");
+          return false;
+        }
+      } else if (currentStep === 1) {
+        const fields = ["q_area_1", "q_area_2", "q_ia_1", "q_ia_2"];
+        for (const id of fields) {
+          if (document.getElementById(id).value.trim().length < 15) {
+            showError("Responda todas as 4 perguntas do questionário com pelo menos uma frase completa.");
+            return false;
+          }
+        }
+      } else if (currentStep === 2) {
+        const file = document.getElementById("curriculoFile").files[0];
+        if (!file) {
+          showError("Anexe o arquivo do seu currículo para avançar.");
+          return false;
+        }
+        if (file.size > 10 * 1024 * 1024) {
+          showError("O currículo ultrapassa o limite de 10 MB. Reduza o tamanho do arquivo e tente novamente.");
+          return false;
+        }
+      } else if (currentStep === 3) {
+        if (videoMode === "file") {
+          const vFile = document.getElementById("videoFile").files[0];
+          if (!vFile) {
+            showError("Selecione o arquivo do seu vídeo ou mude para a aba 'Enviar Link do Vídeo'.");
+            return false;
+          }
+          if (vFile.size > 15 * 1024 * 1024) {
+            showError("O vídeo ultrapassa 15 MB. Suba no Google Drive ou YouTube (Não Listado) e cole o link na aba 'Enviar Link do Vídeo'.");
+            return false;
+          }
+        } else {
+          const link = document.getElementById("videoLink").value.trim();
+          if (!link || !link.startsWith("http")) {
+            showError("Cole um link válido (começando com http:// ou https://) para o seu vídeo.");
+            return false;
+          }
+        }
+      }
+      return true;
+    }
+
+    function nextStep() {
+      if (!validateCurrentStep()) return;
+      currentStep++;
+      updateUI();
+    }
+
+    function prevStep() {
+      hideError();
+      if (currentStep > 0) {
+        currentStep--;
+        updateUI();
+      }
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const base64 = reader.result.split(",")[1];
+          resolve({
+            name: file.name,
+            mimeType: file.type || "application/octet-stream",
+            data: base64
+          });
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById("applicationForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      if (!validateCurrentStep()) return;
+
+      const submitBtn = document.getElementById("submitBtn");
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Enviando arquivos e respostas...";
+
+      try {
+        const curriculoFile = document.getElementById("curriculoFile").files[0];
+        const curriculoPayload = await fileToBase64(curriculoFile);
+
+        let videoPayload = null;
+        let videoLinkValue = "";
+        if (videoMode === "file") {
+          const vFile = document.getElementById("videoFile").files[0];
+          videoPayload = await fileToBase64(vFile);
+        } else {
+          videoLinkValue = document.getElementById("videoLink").value.trim();
+        }
+
+        const protocol = "2035-" + Math.floor(1000 + Math.random() * 9000);
+
+        const payload = {
+          protocolo: protocol,
+          nome: document.getElementById("nome").value.trim(),
+          turma: document.getElementById("turma").value.trim(),
+          email: document.getElementById("email").value.trim(),
+          area: selectedArea.id,
+          q_area_1: document.getElementById("q_area_1").value.trim(),
+          q_area_2: document.getElementById("q_area_2").value.trim(),
+          q_ia_1: document.getElementById("q_ia_1").value.trim(),
+          q_ia_2: document.getElementById("q_ia_2").value.trim(),
+          observacoes: document.getElementById("observacoes").value.trim(),
+          curriculo: curriculoPayload,
+          videoArquivo: videoPayload,
+          videoLink: videoLinkValue
+        };
+
+        if (isDemoMode) {
+          await new Promise(r => setTimeout(r, 900));
+        } else {
+          const response = await fetch(GOOGLE_SCRIPT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+          const result = await response.json();
+          if (result.status !== "success") {
+            throw new Error(result.message || "Falha ao registrar na planilha.");
+          }
+        }
+
+        document.getElementById("protocolCode").textContent = protocol;
+        document.getElementById("successDetails").textContent =
+          `Candidato(a): ${payload.nome} (${payload.turma}) • Área: ${payload.area}`;
+        currentStep = 4;
+        updateUI();
+      } catch (err) {
+        showError("Não foi possível concluir o envio: " + err.message + ". Tente novamente ou avise o professor.");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Finalizar e Enviar Candidatura";
+      }
+    });
+  </script>
+</body>
+</html>
